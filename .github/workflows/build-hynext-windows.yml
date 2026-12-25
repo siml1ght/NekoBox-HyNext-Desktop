@@ -114,10 +114,10 @@ jobs:
           curl -fLso "srslist.json" "https://github.com/qr243vbi/ruleset/raw/refs/heads/rule-set/srslist.json"
           mkdir -p build
 
-      - name: Install zip, curl, jq
+      - name: Install zip, unzip, curl, jq
         uses: ConorMacBride/install-package@v1
         with:
-          choco: zip curl jq
+          choco: zip unzip curl jq
 
       - name: Install Qt6
         uses: qr243vbi/qt6windows7@main
