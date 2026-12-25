@@ -735,9 +735,16 @@ void RawUpdater::update(const QString &str3) {
 
 ret_loop:
   if (stack.size() != 0) {
-    str = stack.takeFirst();
+    str = stack.takeFirst().trimmed();
   } else {
     return;
+  }
+
+  while (str.size() >= 2 &&
+         ((str.front() == '"' && str.back() == '"') ||
+          (str.front() == '\'' && str.back() == '\'') ||
+          (str.front() == '`' && str.back() == '`'))) {
+    str = str.mid(1, str.size() - 2).trimmed();
   }
 
   {
@@ -899,18 +906,30 @@ parse_json:
 
   // Json
   if (json_ok) {
-    ent = Configs::ProfileManager::NewProxyEntity("custom");
-    auto bean = ent->unlock(ent->CustomBean());
     if ((json_contains_outbounds || json_contains_endpoints) &&
         (json_contains_inbounds || json_contains_endpoints)) {
+      ent = Configs::ProfileManager::NewProxyEntity("custom");
+      auto bean = ent->unlock(ent->CustomBean());
       bean->core = "internal-full";
       bean->config_simple = str;
     } else if (json.contains("type")) {
-      bean->core = "internal";
-      bean->config_simple = str;
+      auto out_type = json["type"].toString();
+      auto nativeEnt = Configs::ProfileManager::NewProxyEntity(out_type, true);
+      if (nativeEnt != nullptr && nativeEnt->isValid() &&
+          nativeEnt->unlock(nativeEnt->bean())->TryParseJson(json)) {
+        ent = nativeEnt;
+      } else {
+        ent = Configs::ProfileManager::NewProxyEntity("custom");
+        auto bean = ent->unlock(ent->CustomBean());
+        bean->core = "internal";
+        bean->config_simple = str;
+      }
     } else {
       goto ret_loop;
     }
+    RawUpdater_FixEnt(ent);
+    AddProxy(ent);
+    goto ret_loop;
   }
 
   if (str.startsWith("//") || str.startsWith("#") || str.length() < 2) {

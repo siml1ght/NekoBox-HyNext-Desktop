@@ -45,7 +45,7 @@ namespace Configs {
             ADD_MAP("insecure", insecure, boolean);
             ADD_MAP("burst_smear", burst_smear, boolean);
             ADD_MAP("send_hello", send_hello, boolean);
-            ADD_MAP("mux", mux, boolean);
+            ADD_MAP("hy_mux", mux, boolean);
             ADD_MAP("mimic_hop", mimic_hop, boolean);
             ADD_MAP("max_rate_mbps", max_rate_mbps, integer);
         STOP_MAP
