@@ -18,18 +18,35 @@ var keep_running = false;
 
 log("Checking new version", "Info");
 
-// [major, minor, patch, stage, stageNum, revision]; stable stage = 4 so X.Y.Z > X.Y.Z-beta.
-// A numeric 4th field is the mod revision (X.Y.Z.W), compared after the base.
+// [major, minor, patch, revision, hyMajor, hyMinor, hyPatch, stage, stageNum]
 function parseVer(str) {
-    const p = str.trim().replace('-', '.').split('.');
+    let s = str.trim().replace(/^v/i, '');
+    let hyParts = [0, 0, 0];
+    const hyMatch = s.match(/-hynext(\d+(?:\.\d+)*)/i);
+    if (hyMatch) {
+        const hp = hyMatch[1].split('.').map(x => parseInt(x, 10) || 0);
+        hyParts = [hp[0] || 0, hp[1] || 0, hp[2] || 0];
+        s = s.replace(hyMatch[0], '');
+    }
+    const p = s.replace('-', '.').split('.');
     if (p.length < 3) return null;
-    const v = [parseInt(p[0], 10), parseInt(p[1], 10), parseInt(p[2], 10), 4, 0, 0];
+    const v = [
+        parseInt(p[0], 10) || 0,
+        parseInt(p[1], 10) || 0,
+        parseInt(p[2], 10) || 0,
+        0,
+        hyParts[0],
+        hyParts[1],
+        hyParts[2],
+        4,
+        0
+    ];
     if (p.length > 3) {
         if (p[3] === "alpha" || p[3] === "beta" || p[3] === "rc") {
-            v[3] = p[3] === "alpha" ? 1 : (p[3] === "beta" ? 2 : 3);
-            if (p.length > 4) v[4] = parseInt(p[4], 10) || 0;
+            v[7] = p[3] === "alpha" ? 1 : (p[3] === "beta" ? 2 : 3);
+            if (p.length > 4) v[8] = parseInt(p[4], 10) || 0;
         } else {
-            v[5] = parseInt(p[3], 10) || 0;
+            v[3] = parseInt(p[3], 10) || 0;
         }
     }
     return v;
@@ -120,8 +137,8 @@ if (file_exists(env["APPIMAGE"])) {
 
 if (search.includes('windows')) {
     archive_extension = '-installer.exe';
-    chocolatey_package = (GlobalMap['chocolatey_package'] == 'true');
-    winget_package = (GlobalMap['winget_package'] == 'true');
+    chocolatey_package = false;
+    winget_package = false;
     keep_running = true;
 }
 
@@ -151,7 +168,7 @@ function isNewerAsset(assetName, curver) {
 }
 
 
-var resp = new HTTPResponse("https://api.github.com/repos/qr243vbi/nekobox/releases");
+var resp = new HTTPResponse("https://api.github.com/repos/siml1ght/NekoBox-HyNext-Desktop/releases");
 var data;
 var resp_error;
 if (!resp.error) {
@@ -186,32 +203,41 @@ if (resp_error) {
             }
         }
 
+        let matchedAsset = null;
         for (let asset of release["assets"]) {
             let asset_name = asset["name"];
-
-            if (asset_name.includes(search) && asset_name.endsWith(archive_extension)) {
-                if (bound == '' || !isNewerAsset(asset_name, bound)) {
-                    if (exitFlag) {
-                        let tag_name = release['tag_name'];
-                        if (isNewerAsset(asset_name)) {
-                            release_array.push([tag_name, release['body']]);
-                        } else {
-                            stopFlag = true;
-                        }
-                    } else {
-                        note_pre_release = release["prerelease"] ? " (Pre-release)" : "";
-                        release_url = release["html_url"];
-                        release_note = release["body"];
-                        assets_name = asset_name;
-                        latest_tag_name = release['tag_name'];
-                        release_array.push([latest_tag_name, release_note]);
-                        release_download_url = asset["browser_download_url"];
-                        exitFlag = true;
-                        is_newer = isNewerAsset(assets_name);
-                        stopFlag = !is_newer;
-                    }
-                    break;
+            if (!asset_name.includes(search)) {
+                continue;
+            }
+            if (asset_name.endsWith(archive_extension)) {
+                matchedAsset = asset;
+                break;
+            }
+            if (search.includes('windows') && asset_name.endsWith('.zip') && matchedAsset === null) {
+                matchedAsset = asset;
+            }
+        }
+        if (matchedAsset !== null) {
+            let asset_name = matchedAsset["name"];
+            let tag_name = release['tag_name'] || '';
+            let cmp = tag_name ? isNewerVersion(NKR_VERSION, tag_name) : isNewerAsset(asset_name);
+            if (exitFlag) {
+                if (cmp) {
+                    release_array.push([tag_name, release['body']]);
+                } else {
+                    stopFlag = true;
                 }
+            } else {
+                note_pre_release = release["prerelease"] ? " (Pre-release)" : "";
+                release_url = release["html_url"];
+                release_note = release["body"];
+                assets_name = asset_name;
+                latest_tag_name = tag_name;
+                release_array.push([latest_tag_name, release_note]);
+                release_download_url = matchedAsset["browser_download_url"];
+                exitFlag = true;
+                is_newer = cmp;
+                stopFlag = !is_newer;
             }
         }
         if (exitFlag) {

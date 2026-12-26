@@ -5300,7 +5300,7 @@ skip1:
   }
   {
     auto resp = NetworkRequestHelper::HttpGet(
-        "https://api.github.com/repos/qr243vbi/nekobox/releases");
+        "https://api.github.com/repos/siml1ght/NekoBox-HyNext-Desktop/releases");
     if (!resp.error.isEmpty()) {
       runOnUiThread([=, this] {
         MessageBoxWarning(QObject::tr("Update"),
