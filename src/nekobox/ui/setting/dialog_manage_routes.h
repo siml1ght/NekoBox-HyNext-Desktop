@@ -80,6 +80,8 @@ public slots:
 
     void on_new_route_clicked();
 
+    void on_ru_safe_route_clicked();
+
     void on_export_route_clicked();
 
     void on_clone_route_clicked();

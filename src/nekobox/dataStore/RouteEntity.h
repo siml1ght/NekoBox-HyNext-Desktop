@@ -168,6 +168,8 @@ namespace Configs {
 
         static std::shared_ptr<RoutingChain> GetDefaultChain();
 
+        static std::shared_ptr<RoutingChain> GetRuSafeChain();
+
         std::shared_ptr<QList<int>> get_used_outbounds();
 
         std::shared_ptr<QStringList> get_used_rule_sets();

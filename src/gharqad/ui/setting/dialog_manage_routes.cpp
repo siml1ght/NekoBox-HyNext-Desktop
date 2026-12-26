@@ -418,6 +418,36 @@ void DialogManageRoutes::on_new_route_clicked() {
     });
 }
 
+void DialogManageRoutes::on_ru_safe_route_clicked() {
+    auto ruChain = Configs::RoutingChain::GetRuSafeChain();
+    int existingIdx = -1;
+    for (int i = 0; i < chainList.size(); ++i) {
+        if (chainList[i]->chain_name == ruChain->chain_name) {
+            existingIdx = i;
+            break;
+        }
+    }
+    if (existingIdx >= 0) {
+        ruChain->id = chainList[existingIdx]->id;
+        chainList[existingIdx] = ruChain;
+        currentRoute = chainList[existingIdx];
+    } else {
+        chainList << ruChain;
+        currentRoute = ruChain;
+    }
+
+    auto currentDirectDns = ui->direct_dns->currentText().trimmed();
+    if (currentDirectDns.isEmpty() || currentDirectDns.contains("223.5.5.5")) {
+        ui->direct_dns->setCurrentText("local");
+    }
+
+    reloadProfileItems();
+    MessageBoxInfo(
+        tr("RU Safe (Bypass RU)"),
+        tr("Created/updated 'RU Safe (Bypass RU)' profile and selected it.\nDirect bypass rules: private/LAN, .ru/.su/.xn--p1ai, geosite-category-ru, geoip-ru.\nClick OK to save and reconnect.")
+    );
+}
+
 void DialogManageRoutes::on_export_route_clicked()
 {
     auto idx = ui->route_profiles->currentRow();

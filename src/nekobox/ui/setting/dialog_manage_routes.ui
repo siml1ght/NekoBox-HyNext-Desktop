@@ -629,6 +629,13 @@ For more information, see the document &quot;Configuration/DNS&quot;.</string>
            <widget class="QWidget" name="widget_2" native="true">
             <layout class="QHBoxLayout" name="horizontalLayout_2">
              <item>
+              <widget class="QPushButton" name="ru_safe_route">
+               <property name="text">
+                <string>RU Safe</string>
+               </property>
+              </widget>
+             </item>
+             <item>
               <widget class="QPushButton" name="new_route">
                <property name="text">
                 <string>New</string>

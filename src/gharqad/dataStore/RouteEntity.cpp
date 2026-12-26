@@ -703,6 +703,49 @@ namespace Configs {
         return defaultChain;
     }
 
+    std::shared_ptr<RoutingChain> RoutingChain::GetRuSafeChain() {
+        auto chain = std::make_shared<RoutingChain>();
+        chain->chain_name = "RU Safe (Bypass RU)";
+        chain->update_url = "";
+        chain->defaultOutboundID = proxyID;
+
+        auto dnsRule = std::make_shared<RouteRule>();
+        dnsRule->name = "Route DNS";
+        dnsRule->action = "hijack-dns";
+        dnsRule->protocol = "dns";
+        chain->Rules << dnsRule;
+
+        auto privateIpRule = std::make_shared<RouteRule>();
+        privateIpRule->name = "RU Safe — Private/LAN";
+        privateIpRule->action = "route";
+        privateIpRule->ip_is_private = true;
+        privateIpRule->outboundID = directID;
+        chain->Rules << privateIpRule;
+
+        auto ruSuffixRule = std::make_shared<RouteRule>();
+        ruSuffixRule->name = "RU Safe — Suffixes";
+        ruSuffixRule->action = "route";
+        ruSuffixRule->domain_suffix << ".ru" << ".su" << ".xn--p1ai";
+        ruSuffixRule->outboundID = directID;
+        chain->Rules << ruSuffixRule;
+
+        auto ruGeositeRule = std::make_shared<RouteRule>();
+        ruGeositeRule->name = "RU Safe — Geosite RU";
+        ruGeositeRule->action = "route";
+        ruGeositeRule->rule_set << "geosite-category-ru";
+        ruGeositeRule->outboundID = directID;
+        chain->Rules << ruGeositeRule;
+
+        auto ruGeoipRule = std::make_shared<RouteRule>();
+        ruGeoipRule->name = "RU Safe — GeoIP RU";
+        ruGeoipRule->action = "route";
+        ruGeoipRule->rule_set << "geoip-ru";
+        ruGeoipRule->outboundID = directID;
+        chain->Rules << ruGeoipRule;
+
+        return chain;
+    }
+
     std::shared_ptr<QList<int>> RoutingChain::get_used_outbounds() {
         auto res = std::make_shared<QList<int>>();
         for (const auto& item: Rules) {
