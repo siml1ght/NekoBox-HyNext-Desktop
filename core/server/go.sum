@@ -434,3 +434,5 @@ software.sslmate.com/src/go-pkcs12 v0.4.0 h1:H2g08FrTvSFKUj+D309j1DPfk5APnIdAQAB
 software.sslmate.com/src/go-pkcs12 v0.4.0/go.mod h1:Qiz0EyvDRJjjxGyUQa2cCNZn/wMyzrRJ/qcDXOQazLI=
 github.com/siml1ght/Hy2-Next v0.25.3 h1:q1tTAYmZqt2WRHspVhiyz1wRPNlyusLvkmWiLkHqk7I=
 github.com/siml1ght/Hy2-Next v0.25.3/go.mod h1:/f4H/SJ+pdoxJkHrbMPjwbICuKdclMiJwUwbxuEB/Yg=
+github.com/siml1ght/Hy2-Next v0.26.0 h1:cdpaCePuqVCB9PqS1ttP6dOwx10jnDRaXyyDR/Rs1J8=
+github.com/siml1ght/Hy2-Next v0.26.0/go.mod h1:/f4H/SJ+pdoxJkHrbMPjwbICuKdclMiJwUwbxuEB/Yg=
