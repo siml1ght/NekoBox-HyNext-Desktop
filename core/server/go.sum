@@ -280,6 +280,8 @@ github.com/sagernet/ws v0.0.0-20231204124109-acfe8907c854 h1:6uUiZcDRnZSAegryaUG
 github.com/sagernet/ws v0.0.0-20231204124109-acfe8907c854/go.mod h1:LtfoSK3+NG57tvnVEHgcuBW9ujgE8enPSgzgwStwCAA=
 github.com/siml1ght/Hy2-Next v0.21.0 h1:kLlx/Z7gRD405zlC5qoNm6NhjlpqI2EltmvojaX3zLg=
 github.com/siml1ght/Hy2-Next v0.21.0/go.mod h1:/f4H/SJ+pdoxJkHrbMPjwbICuKdclMiJwUwbxuEB/Yg=
+github.com/siml1ght/Hy2-Next v0.22.0 h1:y6Qog+CcmLtbGGSp0Z4cKPTVx+CMtigOSpf9Froo7Qs=
+github.com/siml1ght/Hy2-Next v0.22.0/go.mod h1:/f4H/SJ+pdoxJkHrbMPjwbICuKdclMiJwUwbxuEB/Yg=
 github.com/spf13/cobra v1.10.2 h1:DMTTonx5m65Ic0GOoRY2c16WCbHxOOw6xxezuLaBpcU=
 github.com/spf13/cobra v1.10.2/go.mod h1:7C1pvHqHw5A4vrJfjNwvOdzYu0Gml16OCs2GRiTUUS4=
 github.com/spf13/pflag v1.0.9 h1:9exaQaMOCwffKiiiYk6/BndUBv+iRViNW+4lEMi0PvY=

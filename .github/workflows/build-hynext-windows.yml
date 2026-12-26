@@ -9,7 +9,7 @@ on:
       version:
         description: "Release version tag (without leading v)"
         type: string
-        default: "5.11.28.3-hynext0.21.0"
+        default: "5.11.28.3-hynext0.22.0"
         required: true
       publish:
         description: "Publish GitHub Release"
@@ -25,7 +25,7 @@ jobs:
     name: Build nekobox_core.exe (Go)
     runs-on: ubuntu-latest
     env:
-      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.21.0' }}
+      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.22.0' }}
       GOPROXY: "https://proxy.golang.org,direct"
     steps:
       - name: Checkout sources
@@ -74,7 +74,7 @@ jobs:
     runs-on: windows-2022
     env:
       ACTIONS_ALLOW_UNSECURE_COMMANDS: true
-      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.21.0' }}
+      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.22.0' }}
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
