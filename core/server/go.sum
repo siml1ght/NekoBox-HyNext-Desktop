@@ -432,3 +432,5 @@ lukechampine.com/blake3 v1.3.0 h1:sJ3XhFINmHSrYCgl958hscfIa3bw8x4DqMP3u1YvoYE=
 lukechampine.com/blake3 v1.3.0/go.mod h1:0OFRp7fBtAylGVCO40o87sbupkyIGgbpv1+M1k1LM6k=
 software.sslmate.com/src/go-pkcs12 v0.4.0 h1:H2g08FrTvSFKUj+D309j1DPfk5APnIdAQAB8aEykJ5k=
 software.sslmate.com/src/go-pkcs12 v0.4.0/go.mod h1:Qiz0EyvDRJjjxGyUQa2cCNZn/wMyzrRJ/qcDXOQazLI=
+github.com/siml1ght/Hy2-Next v0.25.3 h1:q1tTAYmZqt2WRHspVhiyz1wRPNlyusLvkmWiLkHqk7I=
+github.com/siml1ght/Hy2-Next v0.25.3/go.mod h1:/f4H/SJ+pdoxJkHrbMPjwbICuKdclMiJwUwbxuEB/Yg=
