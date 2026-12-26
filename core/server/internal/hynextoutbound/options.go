@@ -15,6 +15,7 @@ type HyNextOutboundOptions struct {
 	QUICObfs         *bool              `json:"quic_obfs,omitempty"`
 	QUICObfsPSK      string             `json:"quic_obfs_psk,omitempty"`
 	QUICObfsMode     string             `json:"quic_obfs_mode,omitempty"`
+	QUICObfsV2       bool               `json:"quic_obfs_v2,omitempty"`
 	UDPPortRange     string             `json:"udp_port_range,omitempty"`
 	Pool             int                `json:"pool,omitempty"`
 	TLS              *bool              `json:"tls,omitempty"`

@@ -77,7 +77,7 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 		obfsMode = string(hy.ObfsModeRaw)
 	}
 	switch hy.ObfsMode(obfsMode) {
-	case hy.ObfsModeRaw, hy.ObfsModeSTUN:
+	case hy.ObfsModeRaw, hy.ObfsModeSTUN, hy.ObfsModeDTLS:
 	default:
 		return nil, E.New("unsupported hynext quic_obfs_mode: ", options.QUICObfsMode)
 	}
@@ -205,6 +205,7 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 			Insecure:       options.Insecure,
 			ObfsPSK:        obfsPSK,
 			ObfsMode:       hy.ObfsMode(obfsMode),
+			ObfsLegacyV2:   options.QUICObfsV2,
 			PortRange:      portRange,
 			MaxRateMbps:    uint64(maxRateMbps),
 			MaxIdleTimeout: ioTimeout,

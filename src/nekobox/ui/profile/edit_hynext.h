@@ -23,6 +23,10 @@ public:
     bool onEnd() override;
 
 private:
+    void applyPreset(int index);
+    int detectPresetIndex() const;
+
     Ui::EditHyNext *ui;
     std::shared_ptr<Configs::ProxyEntity> ent;
+    bool updatingPreset = false;
 };

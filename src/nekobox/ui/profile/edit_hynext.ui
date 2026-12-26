@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>420</width>
-    <height>460</height>
+    <height>520</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -15,80 +15,96 @@
   </property>
   <layout class="QGridLayout" name="gridLayout">
    <item row="0" column="0">
+    <widget class="QLabel" name="label_preset">
+     <property name="text">
+      <string>Preset</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="QComboBox" name="preset">
+     <item><property name="text"><string notr="true">Custom</string></property></item>
+     <item><property name="text"><string notr="true">Gaming (Low Ping)</string></property></item>
+     <item><property name="text"><string notr="true">Balanced (STUN)</string></property></item>
+     <item><property name="text"><string notr="true">Max-Stealth (DTLS 1.2)</string></property></item>
+    </widget>
+   </item>
+   <item row="1" column="0">
     <widget class="QLabel" name="label_psk">
      <property name="text">
       <string>PSK</string>
      </property>
     </widget>
    </item>
-   <item row="0" column="1">
+   <item row="1" column="1">
     <widget class="MyLineEdit" name="psk"/>
    </item>
-   <item row="1" column="0">
+   <item row="2" column="0">
     <widget class="QLabel" name="label_transport">
      <property name="text">
       <string>Transport</string>
      </property>
     </widget>
    </item>
-   <item row="1" column="1">
+   <item row="2" column="1">
     <widget class="QComboBox" name="transport">
      <item><property name="text"><string notr="true">auto</string></property></item>
      <item><property name="text"><string notr="true">quic</string></property></item>
      <item><property name="text"><string notr="true">tcp</string></property></item>
     </widget>
    </item>
-   <item row="2" column="0">
+   <item row="3" column="0">
     <widget class="QLabel" name="label_obfs_mode">
      <property name="text">
       <string>QUIC Obfs Mode</string>
      </property>
     </widget>
    </item>
-   <item row="2" column="1">
+   <item row="3" column="1">
     <widget class="QComboBox" name="quic_obfs_mode">
+     <item><property name="text"><string notr="true">dtls</string></property></item>
      <item><property name="text"><string notr="true">stun</string></property></item>
      <item><property name="text"><string notr="true">raw</string></property></item>
     </widget>
    </item>
-   <item row="3" column="0">
+   <item row="4" column="0">
     <widget class="QLabel" name="label_obfs_psk">
      <property name="text">
       <string>QUIC Obfs PSK</string>
      </property>
     </widget>
    </item>
-   <item row="3" column="1">
+   <item row="4" column="1">
     <widget class="QLineEdit" name="quic_obfs_psk"/>
    </item>
-   <item row="4" column="0">
+   <item row="5" column="0">
     <widget class="QLabel" name="label_udp_range">
      <property name="text">
       <string>UDP Port Range</string>
      </property>
     </widget>
    </item>
-   <item row="4" column="1">
+   <item row="5" column="1">
     <widget class="QLineEdit" name="udp_port_range"/>
    </item>
-   <item row="5" column="0">
+   <item row="6" column="0">
     <widget class="QLabel" name="label_sni">
      <property name="text">
       <string>SNI</string>
      </property>
     </widget>
    </item>
-   <item row="5" column="1">
+   <item row="6" column="1">
     <widget class="QLineEdit" name="sni"/>
    </item>
-   <item row="6" column="0">
+   <item row="7" column="0">
     <widget class="QLabel" name="label_fp">
      <property name="text">
       <string>uTLS Fingerprint</string>
      </property>
     </widget>
    </item>
-   <item row="6" column="1">
+   <item row="7" column="1">
     <widget class="QComboBox" name="fingerprint">
      <item><property name="text"><string notr="true">auto</string></property></item>
      <item><property name="text"><string notr="true">chrome</string></property></item>
@@ -96,79 +112,86 @@
      <item><property name="text"><string notr="true">go</string></property></item>
     </widget>
    </item>
-   <item row="7" column="0">
+   <item row="8" column="0">
     <widget class="QLabel" name="label_pool">
      <property name="text">
       <string>Mux Pool Size</string>
      </property>
     </widget>
    </item>
-   <item row="7" column="1">
+   <item row="8" column="1">
     <widget class="QLineEdit" name="pool"/>
    </item>
-   <item row="8" column="0">
+   <item row="9" column="0">
     <widget class="QLabel" name="label_rate">
      <property name="text">
       <string>Max Rate (Mbps)</string>
      </property>
     </widget>
    </item>
-   <item row="8" column="1">
+   <item row="9" column="1">
     <widget class="QLineEdit" name="max_rate_mbps"/>
    </item>
-   <item row="9" column="0">
+   <item row="10" column="0">
     <widget class="QCheckBox" name="quic_obfs">
      <property name="text">
       <string>QUIC Obfs</string>
      </property>
     </widget>
    </item>
-   <item row="9" column="1">
+   <item row="10" column="1">
     <widget class="QCheckBox" name="use_tls">
      <property name="text">
       <string>TLS 1.3</string>
      </property>
     </widget>
    </item>
-   <item row="10" column="0">
+   <item row="11" column="0">
     <widget class="QCheckBox" name="tls_desync">
      <property name="text">
       <string>TLS Desync</string>
      </property>
     </widget>
    </item>
-   <item row="10" column="1">
+   <item row="11" column="1">
     <widget class="QCheckBox" name="insecure">
      <property name="text">
       <string>Allow Insecure</string>
      </property>
     </widget>
    </item>
-   <item row="11" column="0">
+   <item row="12" column="0">
     <widget class="QCheckBox" name="mux">
      <property name="text">
       <string>Multiplex (Mux)</string>
      </property>
     </widget>
    </item>
-   <item row="11" column="1">
+   <item row="12" column="1">
     <widget class="QCheckBox" name="mimic_hop">
      <property name="text">
       <string>Mimic Hop</string>
      </property>
     </widget>
    </item>
-   <item row="12" column="0">
+   <item row="13" column="0">
     <widget class="QCheckBox" name="burst_smear">
      <property name="text">
       <string>Burst Smear</string>
      </property>
     </widget>
    </item>
-   <item row="12" column="1">
+   <item row="13" column="1">
     <widget class="QCheckBox" name="send_hello">
      <property name="text">
       <string>Send Hello</string>
+     </property>
+    </widget>
+   </item>
+   <item row="14" column="0" colspan="2">
+    <widget class="QCheckBox" name="quic_obfs_v2">
+     <property name="text">
+      <string>Legacy Obfs v2 (older servers)</string>
      </property>
     </widget>
    </item>

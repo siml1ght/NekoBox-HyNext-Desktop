@@ -182,4 +182,58 @@ func TestHyNextOutboundE2EAndBoxCheck(t *testing.T) {
 	if !bytes.Equal(udpBuf[:n], udpMsg) {
 		t.Fatalf("UDP mismatch: got %q want %q", udpBuf[:n], udpMsg)
 	}
+
+	// 3. E2E TCP + UDP echo over DTLS 1.2 preamble + Obfs v3
+	obDTLS, err := NewOutbound(ctx, nil, log.NewNOPFactory().Logger(), "hynext-dtls-test", HyNextOutboundOptions{
+		ServerOptions: option.ServerOptions{
+			Server:     host,
+			ServerPort: uint16(port),
+		},
+		PSK:          string(psk),
+		Transport:    "quic",
+		QUICObfs:     boolPtr(true),
+		QUICObfsMode: "dtls",
+		SNI:          "hynext-desktop.test",
+		Insecure:     true,
+		MimicHop:     boolPtr(true),
+		Pool:         1,
+	})
+	if err != nil {
+		t.Fatalf("NewOutbound DTLS: %v", err)
+	}
+	defer obDTLS.(*Outbound).Close()
+
+	dConn, err := obDTLS.DialContext(ctx, "tcp", M.ParseSocksaddr(tcpLn.Addr().String()))
+	if err != nil {
+		t.Fatalf("DTLS DialContext TCP: %v", err)
+	}
+	defer dConn.Close()
+	dtlsMsg := []byte("hello-nekobox-desktop-hynext-dtls")
+	if _, err := dConn.Write(dtlsMsg); err != nil {
+		t.Fatalf("DTLS TCP write: %v", err)
+	}
+	dtlsGot := make([]byte, len(dtlsMsg))
+	if _, err := io.ReadFull(dConn, dtlsGot); err != nil {
+		t.Fatalf("DTLS TCP read: %v", err)
+	}
+	if !bytes.Equal(dtlsGot, dtlsMsg) {
+		t.Fatalf("DTLS TCP mismatch: got %q want %q", dtlsGot, dtlsMsg)
+	}
+
+	dPC, err := obDTLS.ListenPacket(ctx, M.ParseSocksaddr(udpSrv.LocalAddr().String()))
+	if err != nil {
+		t.Fatalf("DTLS ListenPacket UDP: %v", err)
+	}
+	defer dPC.Close()
+	_ = dPC.SetDeadline(time.Now().Add(5 * time.Second))
+	if _, err := dPC.WriteTo(dtlsMsg, udpDest); err != nil {
+		t.Fatalf("DTLS UDP WriteTo: %v", err)
+	}
+	dn, _, err := dPC.ReadFrom(udpBuf)
+	if err != nil {
+		t.Fatalf("DTLS UDP ReadFrom: %v", err)
+	}
+	if !bytes.Equal(udpBuf[:dn], dtlsMsg) {
+		t.Fatalf("DTLS UDP mismatch: got %q want %q", udpBuf[:dn], dtlsMsg)
+	}
 }

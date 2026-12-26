@@ -11,6 +11,7 @@ namespace Configs {
         bool quic_obfs = true;
         QString quic_obfs_psk = "";
         QString quic_obfs_mode = "stun";
+        bool quic_obfs_v2 = false;
         QString udp_port_range = "";
         int pool = 2;
         bool use_tls = true;
@@ -36,6 +37,7 @@ namespace Configs {
             ADD_MAP("quic_obfs", quic_obfs, boolean);
             ADD_MAP("quic_obfs_psk", quic_obfs_psk, string);
             ADD_MAP("quic_obfs_mode", quic_obfs_mode, string);
+            ADD_MAP("quic_obfs_v2", quic_obfs_v2, boolean);
             ADD_MAP("udp_port_range", udp_port_range, string);
             ADD_MAP("pool", pool, integer);
             ADD_MAP("use_tls", use_tls, boolean);

@@ -9,7 +9,7 @@ on:
       version:
         description: "Release version tag (without leading v)"
         type: string
-        default: "5.11.28.3-hynext0.22.0"
+        default: "5.11.28.3-hynext0.24.0"
         required: true
       publish:
         description: "Publish GitHub Release"
@@ -25,7 +25,7 @@ jobs:
     name: Build nekobox_core.exe (Go)
     runs-on: ubuntu-latest
     env:
-      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.22.0' }}
+      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.24.0' }}
       GOPROXY: "https://proxy.golang.org,direct"
     steps:
       - name: Checkout sources
@@ -74,7 +74,7 @@ jobs:
     runs-on: windows-2022
     env:
       ACTIONS_ALLOW_UNSECURE_COMMANDS: true
-      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.22.0' }}
+      INPUT_VERSION: ${{ github.event.inputs.version || '5.11.28.3-hynext0.24.0' }}
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -153,6 +153,6 @@ jobs:
         run: |
           TAG="v${INPUT_VERSION#v}"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "NekoBox HyNext Desktop $TAG" --notes "NekoBox Desktop (qr243vbi/nekobox 5.11.28.3) with native Hy2-Next v0.21.0 UI, hynext:// link import, and nekobox_core.exe."
+            gh release create "$TAG" --title "NekoBox HyNext Desktop $TAG" --notes "NekoBox Desktop (qr243vbi/nekobox 5.11.28.3) with native Hy2-Next v0.24.0 UI (DTLS 1.2 obfs, Obfs v3/v2, Gaming/Balanced/Max-Stealth presets), hynext:// link import, and nekobox_core.exe."
           fi
           gh release upload "$TAG" ./deployment/* --clobber

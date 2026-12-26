@@ -65,9 +65,10 @@ namespace Configs {
         quic_obfs = parseHyNextBool(GetQueryValue(query, "obfs", ""), true);
         quic_obfs_psk = GetQueryValue(query, "obfs_psk", "").trimmed();
         quic_obfs_mode = GetQueryValue(query, "obfs_mode", "raw").trimmed().toLower();
-        if (quic_obfs_mode != "stun" && quic_obfs_mode != "raw") {
+        if (quic_obfs_mode != "stun" && quic_obfs_mode != "raw" && quic_obfs_mode != "dtls") {
             quic_obfs_mode = "raw";
         }
+        quic_obfs_v2 = parseHyNextBool(GetQueryValue(query, "obfs_v2", ""), false);
         udp_port_range = GetQueryValue(query, "udp_range", "").trimmed();
         pool = GetQueryIntValue(query, "pool", 2);
         if (pool < 1) pool = 1;
@@ -112,6 +113,7 @@ namespace Configs {
         if (!quic_obfs) query.addQueryItem("obfs", "0");
         if (!quic_obfs_psk.isEmpty()) query.addQueryItem("obfs_psk", quic_obfs_psk);
         if (!quic_obfs_mode.isEmpty() && quic_obfs_mode != "raw") query.addQueryItem("obfs_mode", quic_obfs_mode);
+        if (quic_obfs_v2) query.addQueryItem("obfs_v2", "1");
         if (!burst_smear) query.addQueryItem("smear", "0");
         if (!send_hello) query.addQueryItem("hello", "0");
         if (!mux) query.addQueryItem("mux", "0");
@@ -131,6 +133,7 @@ namespace Configs {
         quic_obfs = parseHyNextNodeBool(obj, "quic_obfs", true);
         quic_obfs_psk = parseHyNextNodeString(obj, "quic_obfs_psk", "");
         quic_obfs_mode = parseHyNextNodeString(obj, "quic_obfs_mode", "stun");
+        quic_obfs_v2 = parseHyNextNodeBool(obj, "quic_obfs_v2", false);
         udp_port_range = parseHyNextNodeString(obj, "udp_port_range", "");
         pool = parseHyNextNodeInt(obj, "pool", 2);
         use_tls = parseHyNextNodeBool(obj, "tls", true);
@@ -170,6 +173,7 @@ namespace Configs {
             {"max_rate_mbps", max_rate_mbps > 0 ? max_rate_mbps : 180},
         };
         if (!quic_obfs_psk.isEmpty()) outbound["quic_obfs_psk"] = quic_obfs_psk;
+        if (quic_obfs_v2) outbound["quic_obfs_v2"] = true;
         if (!udp_port_range.isEmpty()) outbound["udp_port_range"] = udp_port_range;
         if (!sni.isEmpty()) outbound["sni"] = sni;
         add_default_fields(outbound, this);
