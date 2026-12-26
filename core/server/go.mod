@@ -15,7 +15,7 @@ require (
 	github.com/sagernet/sing v0.8.14
 	github.com/sagernet/sing-box v1.13.19
 	github.com/sagernet/sing-tun v0.8.13
-	github.com/siml1ght/Hy2-Next v0.22.0
+	github.com/siml1ght/Hy2-Next v0.25.2
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/crypto v0.55.0
 	golang.org/x/sys v0.47.0
